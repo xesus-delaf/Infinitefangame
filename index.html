@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinitefangame</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <aside id="sidebar">
+            <div id="sun-counter">
+                <span id="sun-amount">150</span>
+            </div>
+            <div id="round-display"><span id="round-number">1</span></div>
+            <button id="speed-toggle">⏩</button>
+            <div id="seed-packets">
+                <div class="seed-packet" data-plant="sunflower" data-tooltip="Genera sol periódicamente para comprar más plantas.">
+                    <div class="cost">50</div>
+                    <div class="packet-image sunflower"></div>
+                    <div class="p-name">GIRASOL</div>
+                </div>
+                <div class="seed-packet" data-plant="peashooter" data-tooltip="Dispara guisantes a los zombies en línea recta.">
+                    <div class="cost">100</div>
+                    <div class="packet-image peashooter"></div>
+                    <div class="p-name">PEAS</div>
+                </div>
+                <div class="seed-packet" data-plant="repeater" data-tooltip="Dispara dos guisantes a la vez para doble daño.">
+                    <div class="cost">200</div>
+                    <div class="packet-image repeater"></div>
+                    <div class="p-name">REPEATER</div>
+                </div>
+                <div class="seed-packet" data-plant="potatomine" data-tooltip="Tarda en armarse, pero explota al contacto con un zombie.">
+                    <div class="cost">25</div>
+                    <div class="packet-image potatomine"></div>
+                    <div class="p-name">MINE</div>
+                </div>
+                <div class="seed-packet" data-plant="torch" data-tooltip="Incendia los guisantes que pasan a través de él, doblando su daño.">
+                    <div class="cost">175</div>
+                    <div class="packet-image torch"></div>
+                    <div class="p-name">TORCH</div>
+                </div>
+                <div class="seed-packet" data-plant="snowpea" data-tooltip="Dispara guisantes de hielo que ralentizan a los zombies.">
+                    <div class="cost">175</div>
+                    <div class="packet-image snowpea"></div>
+                    <div class="p-name">SNOW</div>
+                </div>
+                <div class="seed-packet" data-plant="walnut" data-tooltip="Una defensa muy resistente para frenar el avance zombie.">
+                    <div class="cost">50</div>
+                    <div class="packet-image walnut"></div>
+                    <div class="p-name">NUT</div>
+                </div>
+                <div class="seed-packet" data-plant="squash" data-tooltip="Aplasta al primer zombie que se acerque demasiado.">
+                    <div class="cost">50</div>
+                    <div class="packet-image squash"></div>
+                    <div class="p-name">SQUASH</div>
+                </div>
+                <div class="seed-packet" data-plant="chomper" data-tooltip="Devora zombies enteros pero es vulnerable mientras mastica.">
+                    <div class="cost">150</div>
+                    <div class="packet-image chomper"></div>
+                    <div class="p-name">EATER</div>
+                </div>
+                <div class="seed-packet" data-plant="cherrybomb" data-tooltip="Explota en un área grande destruyendo todo a su paso.">
+                    <div class="cost">150</div>
+                    <div class="packet-image cherrybomb"></div>
+                    <div class="p-name">BOMBS</div>
+                </div>
+                <div class="seed-packet" data-plant="hongobolba" data-tooltip="Un hongo masivo que causa una explosión devastadora.">
+                    <div class="cost">300</div>
+                    <div class="packet-image hongobolba"></div>
+                    <div class="p-name">MEGA</div>
+                </div>
+            </div>
+            <div id="shovel">
+                <img src="https://cdn-icons-png.flaticon.com/512/3062/3062141.png" alt="Pala">
+            </div>
+        </aside>
+        <main id="game-board-wrapper">
+            <div id="progress-container">
+                <div id="progress-label">PROGRESO DE LA RONDA</div>
+                <div id="progress-bar-bg">
+                    <div id="progress-fill"></div>
+                    <div id="wave-flag" class="hidden">🚩</div>
+                </div>
+            </div>
+            <canvas id="game-canvas"></canvas>
+            <div id="message-area"></div>
+        </main>
+    </div>
+    <div id="game-over-overlay" class="hidden">
+        <div class="overlay-content">
+            <h1>¡TU CEREBRO FUE COMIDO!</h1>
+            <p>Has defendido el patio hasta la ronda <span id="final-round">1</span></p>
+            <button id="restart-btn">REINICIAR</button>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
